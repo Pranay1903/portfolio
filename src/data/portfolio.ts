@@ -13,9 +13,27 @@ export const portfolioData: PortfolioData = {
     summary:
       'Full-stack developer from Chikhli, Gujarat working across React, Angular, TypeScript, ASP.NET Core, and SQL. Focused on responsive UIs, REST APIs, and clean database design.',
     availability: 'Open to Full-Stack and Frontend Developer roles',
+    aboutLead: 'Focused on maintainable systems and clear thinking.',
     aboutParagraphs: [
-      'I hold a Master of Computer Applications (MCA) from The Maharaja Sayajirao University, Vadodara, following a Bachelor of Computer Applications (BCA) from the College of Applied Science and Professional Studies, Chikhli. My technical background spans front-end component architecture in Angular and React, backend development with ASP.NET Core and PHP, and relational database modeling in SQL Server and MySQL.',
-      'Across industry training at Izonnet Web Solution and frontend engineering at Optimumbrew Technology, I worked on API integration, responsive UI systems, Fabric.js canvas graphics, and Core Web Vitals optimization. Alongside software engineering, I work as a Computer Resource Person at P M Shri Chikhli Kumarshala—helping students build practical computer fluency while managing school digital resources.',
+      'I care about how code holds up in real use, not just whether it looks right in a demo. Explaining computer fundamentals to beginners keeps me sharp at breaking down technical decisions clearly.',
+    ],
+    aboutFacts: [
+      {
+        label: 'Certifications',
+        value: 'HackerRank Software Engineer · Prompt Engineering (IBM / Cognitive Class)',
+      },
+      {
+        label: 'Languages',
+        value: 'English · Hindi · Gujarati',
+      },
+      {
+        label: 'Current Focus',
+        value: 'Full-stack TypeScript, REST APIs, and AI-assisted workflows',
+      },
+      {
+        label: 'Work Preference',
+        value: 'Open to Remote & Relocation (Based in Chikhli, Gujarat)',
+      },
     ],
     location: 'Chikhli, Gujarat, India',
     email: 'pranaypatel.work@gmail.com',

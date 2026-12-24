@@ -3,6 +3,7 @@ import { portfolioData } from './data/portfolio';
 import { resolvePublicAssetUrl } from './lib/contact';
 import { getProjectIdFromLocation, syncProjectUrl } from './lib/projects';
 import { useTheme } from './hooks/useTheme';
+import { useActiveSection } from './hooks/useActiveSection';
 import type { ProjectItem, SkillItem } from './types/portfolio';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
@@ -15,8 +16,11 @@ import { Contact } from './sections/Contact';
 import { ProjectCaseStudyModal } from './components/ui/ProjectCaseStudyModal';
 import { GridInspectorOverlay } from './components/ui/GridInspectorOverlay';
 
+const OBSERVED_SECTIONS = ['top', 'projects', 'stack', 'about', 'contact'] as const;
+
 export default function App() {
   const { theme, toggleTheme } = useTheme();
+  const activeSectionId = useActiveSection(OBSERVED_SECTIONS);
   const [inspectMode, setInspectMode] = useState(false);
   const [selectedSkill, setSelectedSkill] = useState<SkillItem | null>(null);
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(() => {
@@ -53,6 +57,7 @@ export default function App() {
         onToggleTheme={toggleTheme}
         inspectMode={inspectMode}
         onToggleInspect={handleToggleInspect}
+        activeSectionId={activeSectionId}
       />
 
       <main id="main-content">

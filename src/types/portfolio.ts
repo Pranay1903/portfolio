@@ -6,13 +6,20 @@ export interface SocialLinks {
   portfolioRepo?: string;
 }
 
+export interface AboutFact {
+  label: string;
+  value: string;
+}
+
 export interface PortfolioProfile {
   name: string;
   title: string;
   headline: string;
   summary: string;
   availability: string;
+  aboutLead?: string;
   aboutParagraphs: string[];
+  aboutFacts?: AboutFact[];
   location: string;
   email: string;
   resumeFileName: string;

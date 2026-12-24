@@ -1,31 +1,10 @@
 import type { PortfolioProfile } from '../types/portfolio';
-import { HighlightedText } from '../components/ui/HighlightedText';
 import { SectionInspectOverlay } from '../components/ui/SectionInspectOverlay';
 
 interface AboutProps {
   profile: PortfolioProfile;
   inspectMode: boolean;
 }
-
-const ABOUT_HIGHLIGHTS: readonly (readonly string[])[] = [
-  [
-    'Full Stack Developer',
-    'Master of Computer Applications (MCA)',
-    'Angular and React',
-    'ASP.NET Core and PHP',
-    'scalable web applications',
-    'clean code',
-  ],
-  [
-    'Izonnet Web Solution',
-    'Optimumbrew Technology',
-    'API integration',
-    'Fabric.js',
-    'Core Web Vitals',
-    'P M Shri Chikhli Kumarshala',
-    'software development lifecycle',
-  ],
-];
 
 export function About({ profile, inspectMode }: AboutProps) {
   return (
@@ -41,19 +20,42 @@ export function About({ profile, inspectMode }: AboutProps) {
             About
           </p>
           <h2 className="headline-balance mt-3 text-2xl font-semibold leading-tight tracking-tight text-[#111111] dark:text-[#FAFAFA] sm:text-[28px]">
-            Building modern web applications from frontend to backend.
+            Software engineering &amp; technical education.
           </h2>
         </div>
 
-        <div className="space-y-5 text-[15px] leading-[1.65] text-[#525252] dark:text-[#A3A3A3] lg:col-span-8">
-          {profile.aboutParagraphs.map((paragraph, index) => (
-            <p key={paragraph}>
-              <HighlightedText
-                text={paragraph}
-                phrases={ABOUT_HIGHLIGHTS[index] ?? []}
-              />
+        <div className="lg:col-span-8">
+          {profile.aboutLead && (
+            <p className="headline-balance text-[17px] font-medium leading-[1.5] tracking-tight text-[#111111] dark:text-[#FAFAFA] sm:text-[18px]">
+              {profile.aboutLead}
             </p>
-          ))}
+          )}
+
+          <div
+            className={`${profile.aboutLead ? 'mt-4' : ''} space-y-5 text-[15px] leading-[1.65] text-[#525252] dark:text-[#A3A3A3]`}
+          >
+            {profile.aboutParagraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+
+          {profile.aboutFacts && profile.aboutFacts.length > 0 && (
+            <dl className="mt-8 divide-y divide-[#E5E5E5] border-y border-[#E5E5E5] dark:divide-[#262626] dark:border-[#262626]">
+              {profile.aboutFacts.map((fact) => (
+                <div
+                  key={fact.label}
+                  className="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-12 sm:items-baseline sm:gap-4"
+                >
+                  <dt className="font-mono text-[11px] uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3] sm:col-span-4">
+                    {fact.label}
+                  </dt>
+                  <dd className="text-[14px] leading-[1.55] text-[#111111] dark:text-[#FAFAFA] tabular-nums sm:col-span-8 sm:text-[15px]">
+                    {fact.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          )}
         </div>
       </div>
     </section>

@@ -10,6 +10,7 @@ interface HeaderProps {
   onToggleTheme: () => void;
   inspectMode: boolean;
   onToggleInspect: () => void;
+  activeSectionId?: string | null;
 }
 
 const NAV_LINKS = [
@@ -26,6 +27,7 @@ export function Header({
   onToggleTheme,
   inspectMode,
   onToggleInspect,
+  activeSectionId = null,
 }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const drawerRef = useRef<HTMLDivElement>(null);
@@ -52,15 +54,22 @@ export function Header({
 
         {/* Center: 4 single-line navigation links */}
         <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-6">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-sm font-medium text-[#525252] transition-colors duration-150 hover:text-[#111111] hover:underline hover:underline-offset-8 decoration-[#111111] dark:text-[#A3A3A3] dark:hover:text-[#FAFAFA] dark:decoration-[#FAFAFA] whitespace-nowrap shrink-0"
-            >
-              {link.label}
-            </a>
-          ))}
+          {NAV_LINKS.map((link) => {
+            const isActive = activeSectionId === link.href.slice(1);
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                aria-current={isActive ? 'location' : undefined}
+                className={`text-sm font-medium transition-colors duration-150 hover:text-[#111111] hover:underline hover:underline-offset-8 decoration-[#111111] dark:hover:text-[#FAFAFA] dark:decoration-[#FAFAFA] whitespace-nowrap shrink-0 ${isActive
+                    ? 'text-[#111111] underline underline-offset-8 dark:text-[#FAFAFA]'
+                    : 'text-[#525252] dark:text-[#A3A3A3]'
+                  }`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
         </nav>
 
         {/* Right: Theme toggle + Grid Inspector toggle + Resume PDF */}
@@ -84,11 +93,10 @@ export function Header({
             onClick={onToggleInspect}
             aria-pressed={inspectMode}
             aria-label="Toggle layout grid inspector"
-            className={`hidden sm:inline-flex h-9 items-center gap-1.5 rounded-md border px-3 text-xs font-medium font-mono transition-colors duration-150 whitespace-nowrap shrink-0 ${
-              inspectMode
+            className={`hidden sm:inline-flex h-9 items-center gap-1.5 rounded-md border px-3 text-xs font-medium font-mono transition-colors duration-150 whitespace-nowrap shrink-0 ${inspectMode
                 ? 'border-[#111111] bg-[#111111] text-[#FFFFFF] dark:border-[#FFFFFF] dark:bg-[#FFFFFF] dark:text-[#0A0A0A]'
                 : 'border-[#E5E5E5] bg-[#FFFFFF] text-[#111111] hover:border-[#111111] dark:border-[#262626] dark:bg-[#121212] dark:text-[#FAFAFA] dark:hover:border-[#FAFAFA]'
-            }`}
+              }`}
           >
             <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Inspect</span>
@@ -151,16 +159,23 @@ export function Header({
               </div>
 
               <nav aria-label="Mobile navigation links" className="mt-6 flex flex-col gap-1">
-                {NAV_LINKS.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="flex min-h-[44px] items-center rounded-md px-3 text-base font-medium text-[#111111] transition-colors duration-150 hover:bg-[#FFFFFF] dark:text-[#FAFAFA] dark:hover:bg-[#121212]"
-                  >
-                    {link.label}
-                  </a>
-                ))}
+                {NAV_LINKS.map((link) => {
+                  const isActive = activeSectionId === link.href.slice(1);
+                  return (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      aria-current={isActive ? 'location' : undefined}
+                      onClick={() => setMobileOpen(false)}
+                      className={`flex min-h-[44px] items-center rounded-md px-3 text-base transition-colors duration-150 hover:bg-[#FFFFFF] dark:hover:bg-[#121212] ${isActive
+                          ? 'bg-[#FFFFFF] font-semibold text-[#111111] dark:bg-[#121212] dark:text-[#FAFAFA]'
+                          : 'font-medium text-[#525252] dark:text-[#A3A3A3]'
+                        }`}
+                    >
+                      {link.label}
+                    </a>
+                  );
+                })}
               </nav>
 
               <div className="mt-6 flex flex-col gap-2 border-t border-[#E5E5E5] pt-5 dark:border-[#262626]">
@@ -181,11 +196,10 @@ export function Header({
                   type="button"
                   onClick={onToggleInspect}
                   aria-pressed={inspectMode}
-                  className={`flex min-h-[44px] items-center justify-between rounded-md border px-3.5 text-sm font-medium ${
-                    inspectMode
+                  className={`flex min-h-[44px] items-center justify-between rounded-md border px-3.5 text-sm font-medium ${inspectMode
                       ? 'border-[#111111] bg-[#111111] text-[#FFFFFF] dark:border-[#FFFFFF] dark:bg-[#FFFFFF] dark:text-[#0A0A0A]'
                       : 'border-[#E5E5E5] bg-[#FFFFFF] text-[#111111] dark:border-[#262626] dark:bg-[#121212] dark:text-[#FAFAFA]'
-                  }`}
+                    }`}
                 >
                   <span>Grid Inspector</span>
                   <LayoutGrid className="h-4 w-4" aria-hidden="true" />
