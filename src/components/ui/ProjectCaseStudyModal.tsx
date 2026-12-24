@@ -2,12 +2,18 @@ import { useRef } from 'react';
 import { ArrowUpRight, X } from 'lucide-react';
 import type { ProjectItem } from '../../types/portfolio';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
+import { HighlightedText } from './HighlightedText';
 import { ProjectIllustration } from './ProjectIllustration';
 
 interface ProjectCaseStudyModalProps {
   project: ProjectItem | null;
   onClose: () => void;
 }
+
+const MODAL_SUMMARY_HIGHLIGHTS = [
+  'PHP and MySQL',
+  'ASP.NET Core, Entity Framework, and SQL Server',
+] as const;
 
 export function ProjectCaseStudyModal({ project, onClose }: ProjectCaseStudyModalProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -39,14 +45,14 @@ export function ProjectCaseStudyModal({ project, onClose }: ProjectCaseStudyModa
       >
         <div className="flex items-start justify-between gap-4 border-b border-[#E5E5E5] pb-5 dark:border-[#262626]">
           <div>
-            <div className="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
+            <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
               <span>{project.category}</span>
               <span aria-hidden="true">·</span>
               <span>{project.year}</span>
             </div>
             <h3
               id="case-study-title"
-              className="mt-2 text-2xl font-bold tracking-tight text-[#111111] dark:text-[#FAFAFA] sm:text-3xl"
+              className="mt-2 text-2xl font-semibold leading-tight tracking-tight text-[#111111] dark:text-[#FAFAFA] sm:text-[28px]"
             >
               {project.title}
             </h3>
@@ -65,41 +71,44 @@ export function ProjectCaseStudyModal({ project, onClose }: ProjectCaseStudyModa
         <div className="mt-6 space-y-7">
           <ProjectIllustration project={project} />
 
-          <p className="text-base leading-[1.65] text-[#111111] dark:text-[#FAFAFA]">
-            {project.summary}
+          <p className="text-[15px] leading-[1.65] text-[#525252] dark:text-[#A3A3A3]">
+            <HighlightedText
+              text={project.summary}
+              phrases={MODAL_SUMMARY_HIGHLIGHTS}
+            />
           </p>
 
           <div className="grid grid-cols-1 gap-6 border-t border-[#E5E5E5] pt-6 dark:border-[#262626] sm:grid-cols-2">
             <div>
-              <h4 className="font-mono text-xs uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
+              <h4 className="font-mono text-[11px] uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
                 Problem Statement
               </h4>
-              <p className="mt-2 text-sm leading-relaxed text-[#525252] dark:text-[#A3A3A3]">
+              <p className="mt-2 text-[14px] leading-[1.65] text-[#525252] dark:text-[#A3A3A3]">
                 {project.problem}
               </p>
             </div>
             <div>
-              <h4 className="font-mono text-xs uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
+              <h4 className="font-mono text-[11px] uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
                 Personal Contribution
               </h4>
-              <p className="mt-2 text-sm leading-relaxed text-[#525252] dark:text-[#A3A3A3]">
+              <p className="mt-2 text-[14px] leading-[1.65] text-[#525252] dark:text-[#A3A3A3]">
                 {project.personalContribution}
               </p>
             </div>
           </div>
 
           <div className="border-t border-[#E5E5E5] pt-6 dark:border-[#262626]">
-            <h4 className="font-mono text-xs uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
+            <h4 className="font-mono text-[11px] uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
               Implemented Features
             </h4>
-            <ul className="mt-3 space-y-2 text-sm text-[#525252] dark:text-[#A3A3A3]">
+            <ul className="mt-3 space-y-2 text-[14px] leading-[1.65] text-[#525252] dark:text-[#A3A3A3] sm:text-[15px]">
               {project.implementedFeatures.map((feature) => (
                 <li key={feature} className="flex items-start gap-2.5">
                   <span
-                    className="mt-2 h-1 w-1 shrink-0 bg-[#111111] dark:bg-[#FAFAFA]"
+                    className="mt-2.5 h-1 w-1 shrink-0 bg-[#111111] dark:bg-[#FAFAFA]"
                     aria-hidden="true"
                   />
-                  <span className="leading-relaxed">{feature}</span>
+                  <span>{feature}</span>
                 </li>
               ))}
             </ul>
@@ -107,18 +116,18 @@ export function ProjectCaseStudyModal({ project, onClose }: ProjectCaseStudyModa
 
           <div className="grid grid-cols-1 gap-6 border-t border-[#E5E5E5] pt-6 dark:border-[#262626] sm:grid-cols-2">
             <div>
-              <h4 className="font-mono text-xs uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
+              <h4 className="font-mono text-[11px] uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
                 Architecture Notes
               </h4>
-              <p className="mt-2 text-sm leading-relaxed text-[#525252] dark:text-[#A3A3A3]">
+              <p className="mt-2 text-[14px] leading-[1.65] text-[#525252] dark:text-[#A3A3A3]">
                 {project.architectureNotes}
               </p>
             </div>
             <div>
-              <h4 className="font-mono text-xs uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
+              <h4 className="font-mono text-[11px] uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
                 Database Design
               </h4>
-              <p className="mt-2 text-sm leading-relaxed text-[#525252] dark:text-[#A3A3A3]">
+              <p className="mt-2 text-[14px] leading-[1.65] text-[#525252] dark:text-[#A3A3A3]">
                 {project.databaseDetails}
               </p>
             </div>
@@ -126,18 +135,18 @@ export function ProjectCaseStudyModal({ project, onClose }: ProjectCaseStudyModa
 
           <div className="grid grid-cols-1 gap-6 border-t border-[#E5E5E5] pt-6 dark:border-[#262626] sm:grid-cols-2">
             <div>
-              <h4 className="font-mono text-xs uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
+              <h4 className="font-mono text-[11px] uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
                 Engineering Challenge
               </h4>
-              <p className="mt-2 text-sm leading-relaxed text-[#525252] dark:text-[#A3A3A3]">
+              <p className="mt-2 text-[14px] leading-[1.65] text-[#525252] dark:text-[#A3A3A3]">
                 {project.challenges}
               </p>
             </div>
             <div>
-              <h4 className="font-mono text-xs uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
+              <h4 className="font-mono text-[11px] uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
                 Solution
               </h4>
-              <p className="mt-2 text-sm leading-relaxed text-[#525252] dark:text-[#A3A3A3]">
+              <p className="mt-2 text-[14px] leading-[1.65] text-[#525252] dark:text-[#A3A3A3]">
                 {project.solutions}
               </p>
             </div>
@@ -145,10 +154,10 @@ export function ProjectCaseStudyModal({ project, onClose }: ProjectCaseStudyModa
 
           {project.measuredResults && project.measuredResults.length > 0 && (
             <div className="border-t border-[#E5E5E5] pt-6 dark:border-[#262626]">
-              <h4 className="font-mono text-xs uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
+              <h4 className="font-mono text-[11px] uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
                 Measured Outcomes
               </h4>
-              <ul className="mt-3 space-y-1.5 text-sm text-[#525252] dark:text-[#A3A3A3]">
+              <ul className="mt-3 space-y-1.5 text-[14px] leading-[1.65] text-[#525252] dark:text-[#A3A3A3]">
                 {project.measuredResults.map((result) => (
                   <li key={result}>{result}</li>
                 ))}
@@ -157,7 +166,7 @@ export function ProjectCaseStudyModal({ project, onClose }: ProjectCaseStudyModa
           )}
 
           <div className="flex flex-col gap-4 border-t border-[#E5E5E5] pt-6 dark:border-[#262626] sm:flex-row sm:items-center sm:justify-between">
-            <p className="font-mono text-xs uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
               {project.actualStack.join(' · ')}
             </p>
 

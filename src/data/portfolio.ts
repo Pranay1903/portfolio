@@ -11,14 +11,14 @@ export const portfolioData: PortfolioData = {
     title: 'Full-Stack Developer · MCA Graduate',
     headline: 'I build fast, practical web apps and the APIs behind them.',
     summary:
-      'Full-stack developer from Chikhli Gujarat working across React, Angular, TypeScript, ASP.NET Core, and SQL. Focused on responsive UIs, REST APIs, and clean database design.',
+      'Full-stack developer from Chikhli, Gujarat working across React, Angular, TypeScript, ASP.NET Core, and SQL. Focused on responsive UIs, REST APIs, and clean database design.',
     availability: 'Open to Full-Stack and Frontend Developer roles',
     aboutParagraphs: [
       'I hold a Master of Computer Applications (MCA) from The Maharaja Sayajirao University, Vadodara, following a Bachelor of Computer Applications (BCA) from the College of Applied Science and Professional Studies, Chikhli. My technical background spans front-end component architecture in Angular and React, backend development with ASP.NET Core and PHP, and relational database modeling in SQL Server and MySQL.',
       'Across industry training at Izonnet Web Solution and frontend engineering at Optimumbrew Technology, I worked on API integration, responsive UI systems, Fabric.js canvas graphics, and Core Web Vitals optimization. Alongside software engineering, I work as a Computer Resource Person at P M Shri Chikhli Kumarshala—helping students build practical computer fluency while managing school digital resources.',
     ],
     location: 'Chikhli, Gujarat, India',
-    email: 'pranaypatel1933@gmail.com',
+    email: 'pranaypatel.work@gmail.com',
     resumeFileName: 'Pranay_Patel_Resume.pdf',
     socials: {
       linkedin: 'https://www.linkedin.com/in/pranay-patel-310192260/',
@@ -31,7 +31,7 @@ export const portfolioData: PortfolioData = {
       id: 'box-office-buddies',
       title: 'Box-office Buddies',
       summary:
-        'Responsive movie-ticket booking platform where users browse shows, select seats interactively, and confirm bookings with real-time seat availability.',
+        'Responsive movie-ticket booking platform built with PHP and MySQL where users browse shows, select seats interactively, and confirm bookings with real-time seat availability.',
       year: 'Academic Project',
       category: 'Full-Stack',
       problem:
@@ -61,7 +61,7 @@ export const portfolioData: PortfolioData = {
       id: 'assignment-management-system',
       title: 'Assignment Management System',
       summary:
-        'Role-based academic portal allowing teachers to create and evaluate assignments while students upload coursework, review feedback, and track deadlines.',
+        'Role-based academic portal built with ASP.NET Core, Entity Framework, and SQL Server allowing teachers to evaluate assignments while students upload coursework and track deadlines.',
       year: 'Academic Project',
       category: 'Full-Stack',
       problem:

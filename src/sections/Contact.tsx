@@ -72,10 +72,10 @@ export function Contact({ profile, resumeUrl, inspectMode }: ContactProps) {
 
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="font-mono text-xs uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
+          <p className="font-mono text-[11px] uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
             Contact
           </p>
-          <h2 className="headline-balance mt-3 text-3xl font-bold tracking-tight text-[#111111] dark:text-[#FAFAFA] sm:text-4xl">
+          <h2 className="headline-balance mt-3 text-2xl font-semibold leading-tight tracking-tight text-[#111111] dark:text-[#FAFAFA] sm:text-[28px]">
             Get in touch for developer roles or collaborations.
           </h2>
         </div>
@@ -84,7 +84,7 @@ export function Contact({ profile, resumeUrl, inspectMode }: ContactProps) {
           <div className="space-y-6 lg:col-span-5">
             <div className="space-y-5 rounded-lg border border-[#E5E5E5] bg-[#FFFFFF] p-6 dark:border-[#262626] dark:bg-[#121212]">
               <div>
-                <p className="font-mono text-xs uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
                   Direct Email
                 </p>
                 <div className="mt-2.5 flex flex-wrap items-center justify-between gap-3">
@@ -157,10 +157,10 @@ export function Contact({ profile, resumeUrl, inspectMode }: ContactProps) {
           <div className="lg:col-span-7">
             <div className="rounded-lg border border-[#E5E5E5] bg-[#FFFFFF] p-6 dark:border-[#262626] dark:bg-[#121212] sm:p-8">
               <div>
-                <p className="font-mono text-xs uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
                   Quick Email Draft
                 </p>
-                <p className="mt-1.5 text-sm text-[#525252] dark:text-[#A3A3A3]">
+                <p className="mt-1.5 text-[15px] leading-[1.65] text-[#525252] dark:text-[#A3A3A3]">
                   Pick a topic and draft a quick note—opens directly in your email app.
                 </p>
               </div>
@@ -178,11 +178,10 @@ export function Contact({ profile, resumeUrl, inspectMode }: ContactProps) {
                       type="button"
                       aria-pressed={isActive}
                       onClick={() => setSelectedTopicId(topic.id)}
-                      className={`inline-flex min-h-[38px] items-center rounded-md border px-3.5 py-1.5 font-mono text-xs transition-colors duration-150 whitespace-nowrap shrink-0 ${
-                        isActive
+                      className={`inline-flex min-h-[38px] items-center rounded-md border px-3.5 py-1.5 font-mono text-xs transition-colors duration-150 whitespace-nowrap shrink-0 ${isActive
                           ? 'border-[#111111] bg-[#111111] text-[#FFFFFF] dark:border-[#FFFFFF] dark:bg-[#FFFFFF] dark:text-[#0A0A0A]'
                           : 'border-[#E5E5E5] bg-[#F9F9F8] text-[#111111] hover:border-[#111111] dark:border-[#262626] dark:bg-[#0A0A0A] dark:text-[#FAFAFA] dark:hover:border-[#FAFAFA]'
-                      }`}
+                        }`}
                     >
                       {topic.label}
                     </button>

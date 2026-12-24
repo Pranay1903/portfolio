@@ -6,6 +6,7 @@ import {
   filterProjects,
   type ProjectFilterOption,
 } from '../lib/projects';
+import { HighlightedText } from '../components/ui/HighlightedText';
 import { ProjectIllustration } from '../components/ui/ProjectIllustration';
 import { SectionInspectOverlay } from '../components/ui/SectionInspectOverlay';
 
@@ -15,6 +16,11 @@ interface ProjectsProps {
   inspectMode: boolean;
   onOpenProject: (project: ProjectItem) => void;
 }
+
+const PROJECT_SUMMARY_HIGHLIGHTS = [
+  'PHP and MySQL',
+  'ASP.NET Core, Entity Framework, and SQL Server',
+] as const;
 
 export function Projects({
   projects,
@@ -40,10 +46,10 @@ export function Projects({
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
               Selected Projects
             </p>
-            <h2 className="headline-balance mt-3 text-3xl font-bold tracking-tight text-[#111111] dark:text-[#FAFAFA] sm:text-4xl">
+            <h2 className="headline-balance mt-3 text-2xl font-semibold leading-tight tracking-tight text-[#111111] dark:text-[#FAFAFA] sm:text-[28px]">
               Full-stack applications built from schema to interface.
             </h2>
           </div>
@@ -62,11 +68,10 @@ export function Projects({
                     type="button"
                     onClick={() => setActiveFilter(option)}
                     aria-pressed={active}
-                    className={`min-h-[40px] rounded px-3.5 text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 ${
-                      active
+                    className={`min-h-[40px] rounded px-3.5 text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 ${active
                         ? 'bg-[#111111] text-[#FFFFFF] dark:bg-[#FFFFFF] dark:text-[#0A0A0A]'
                         : 'text-[#525252] hover:text-[#111111] dark:text-[#A3A3A3] dark:hover:text-[#FAFAFA]'
-                    }`}
+                      }`}
                   >
                     {option}
                   </button>
@@ -83,32 +88,34 @@ export function Projects({
             return (
               <article
                 key={project.id}
-                className={`flex flex-col justify-between rounded-lg border bg-[#FFFFFF] p-6 transition-colors duration-150 dark:bg-[#121212] ${
-                  isHighlighted
+                className={`flex flex-col justify-between rounded-lg border bg-[#FFFFFF] p-6 transition-colors duration-150 dark:bg-[#121212] ${isHighlighted
                     ? 'border-[#111111] ring-1 ring-[#111111] dark:border-[#FFFFFF] dark:ring-[#FFFFFF]'
                     : 'border-[#E5E5E5] hover:border-[#111111]/50 dark:border-[#262626] dark:hover:border-[#FAFAFA]/50'
-                }`}
+                  }`}
               >
                 <div>
                   <ProjectIllustration project={project} />
 
-                  <div className="mt-6 flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
+                  <div className="mt-6 flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
                     <span>{project.category}</span>
                     <span aria-hidden="true">·</span>
                     <span>{project.year}</span>
                   </div>
 
-                  <h3 className="mt-2 text-xl font-bold tracking-tight text-[#111111] dark:text-[#FAFAFA] sm:text-2xl">
+                  <h3 className="mt-2 text-lg font-semibold leading-snug tracking-tight text-[#111111] dark:text-[#FAFAFA]">
                     {project.title}
                   </h3>
 
-                  <p className="mt-3 text-base leading-[1.65] text-[#525252] dark:text-[#A3A3A3]">
-                    {project.summary}
+                  <p className="mt-2.5 text-[15px] leading-[1.65] text-[#525252] dark:text-[#A3A3A3]">
+                    <HighlightedText
+                      text={project.summary}
+                      phrases={PROJECT_SUMMARY_HIGHLIGHTS}
+                    />
                   </p>
                 </div>
 
                 <div className="mt-6 flex flex-col gap-4 border-t border-[#E5E5E5] pt-5 dark:border-[#262626] sm:flex-row sm:items-center sm:justify-between">
-                  <p className="font-mono text-xs uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
                     {project.actualStack.join(' · ')}
                   </p>
 

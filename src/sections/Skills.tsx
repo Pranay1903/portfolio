@@ -43,13 +43,13 @@ export function Skills({
 
       <div className="mx-auto grid max-w-5xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div className="lg:col-span-4">
-          <p className="font-mono text-xs uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
+          <p className="font-mono text-[11px] uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
             Technical Stack
           </p>
-          <h2 className="headline-balance mt-3 text-3xl font-bold tracking-tight text-[#111111] dark:text-[#FAFAFA]">
+          <h2 className="headline-balance mt-3 text-2xl font-semibold leading-tight tracking-tight text-[#111111] dark:text-[#FAFAFA] sm:text-[28px]">
             Tools used across production and coursework.
           </h2>
-          <p className="mt-4 text-base leading-[1.65] text-[#525252] dark:text-[#A3A3A3]">
+          <p className="mt-4 text-[15px] leading-[1.65] text-[#525252] dark:text-[#A3A3A3]">
             Select any skill to highlight matching projects and roles below.
           </p>
 
@@ -57,23 +57,23 @@ export function Skills({
             <div className="mt-6 rounded-lg border border-[#E5E5E5] bg-[#FFFFFF] p-5 dark:border-[#262626] dark:bg-[#121212]">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="font-mono text-xs uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
                     {selectedSkill.level === 'practical' ? 'Applied' : 'Foundational'}
                   </p>
-                  <h3 className="mt-1 text-base font-bold text-[#111111] dark:text-[#FAFAFA]">
+                  <h3 className="mt-1 text-lg font-semibold leading-snug text-[#111111] dark:text-[#FAFAFA]">
                     {selectedSkill.name}
                   </h3>
                 </div>
                 <button
                   type="button"
                   onClick={() => onSelectSkill(null)}
-                  className="font-mono text-xs uppercase tracking-wider text-[#525252] underline underline-offset-4 transition-colors duration-150 hover:text-[#111111] dark:text-[#A3A3A3] dark:hover:text-[#FAFAFA]"
+                  className="font-mono text-[11px] uppercase tracking-wider text-[#525252] underline underline-offset-4 transition-colors duration-150 hover:text-[#111111] dark:text-[#A3A3A3] dark:hover:text-[#FAFAFA]"
                 >
                   Clear
                 </button>
               </div>
 
-              <p className="mt-2.5 text-sm leading-relaxed text-[#525252] dark:text-[#A3A3A3]">
+              <p className="mt-2.5 text-[14px] leading-[1.65] text-[#525252] dark:text-[#A3A3A3]">
                 {selectedSkill.context}
               </p>
 
@@ -122,7 +122,7 @@ export function Skills({
           {categories.map((category) => (
             <div key={category.id} className="py-6 first:pt-0 last:pb-0">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-12 sm:items-start">
-                <h3 className="font-mono text-xs uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3] sm:col-span-4 sm:pt-2">
+                <h3 className="font-mono text-[11px] uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3] sm:col-span-4 sm:pt-2.5">
                   {category.title}
                 </h3>
 
@@ -135,11 +135,10 @@ export function Skills({
                         type="button"
                         onClick={() => onSelectSkill(isSelected ? null : skill)}
                         aria-pressed={isSelected}
-                        className={`min-h-[40px] rounded-md border px-3.5 py-2 text-sm font-medium transition-colors duration-150 ${
-                          isSelected
+                        className={`min-h-[40px] rounded-md border px-3.5 py-2 text-sm font-medium transition-colors duration-150 ${isSelected
                             ? 'border-[#111111] bg-[#111111] text-[#FFFFFF] dark:border-[#FFFFFF] dark:bg-[#FFFFFF] dark:text-[#0A0A0A]'
                             : 'border-[#E5E5E5] bg-[#FFFFFF] text-[#111111] hover:border-[#111111] dark:border-[#262626] dark:bg-[#121212] dark:text-[#FAFAFA] dark:hover:border-[#FAFAFA]'
-                        }`}
+                          }`}
                       >
                         {skill.name}
                       </button>
